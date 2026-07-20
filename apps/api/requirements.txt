@@ -1,0 +1,11 @@
+# API-process dependencies only. Deliberately does NOT include
+# opencv-python-headless or pytesseract — see apps/worker/requirements.txt.
+# That split is what lets a Termux API-only dev loop skip building OpenCV
+# on-device entirely (see scripts/termux_setup.sh).
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic-settings>=2.0
+python-multipart>=0.0.9
+redis>=5.0
+boto3>=1.34
+Pillow>=10.0

@@ -1,0 +1,11 @@
+# Combined install for local development and running the full test suite
+# (both apps/api and apps/worker deps, plus test-only tooling). Production
+# deployments should install apps/api/requirements.txt and
+# apps/worker/requirements.txt separately per process — see
+# scripts/termux_setup.sh and DOCSCANNER_ARCHITECTURE_BLUEPRINT_V2.md.
+-r apps/api/requirements.txt
+-r apps/worker/requirements.txt
+pytest>=8.0
+moto>=5.0
+fakeredis>=2.20
+httpx>=0.27

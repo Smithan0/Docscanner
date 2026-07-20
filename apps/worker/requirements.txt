@@ -1,0 +1,11 @@
+# Worker-process dependencies. Pulls in the heavy native deps
+# (opencv-python-headless, pytesseract) that apps/api never needs.
+# tesseract itself is a system binary (see scripts/termux_setup.sh),
+# pytesseract just shells out to it.
+opencv-python-headless>=4.9
+pytesseract>=0.3.10
+img2pdf>=0.5
+numpy>=1.26
+pydantic-settings>=2.0
+redis>=5.0
+boto3>=1.34

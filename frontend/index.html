@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DocScanner</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar__mark">DocScanner</div>
+    <div class="topbar__sub">document intelligence pipeline</div>
+  </header>
+
+  <main class="deck">
+
+    <!-- Feed slot: upload target -->
+    <section class="feeder" id="feeder" data-state="idle">
+      <div class="feeder__beam" aria-hidden="true"></div>
+
+      <input type="file" id="fileInput" accept="image/*" hidden />
+
+      <div class="feeder__content" id="feederContent">
+        <svg class="feeder__icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect x="6" y="10" width="36" height="28" rx="2" stroke="currentColor" stroke-width="2"/>
+          <path d="M6 16h36" stroke="currentColor" stroke-width="2"/>
+          <circle cx="12" cy="13" r="1.2" fill="currentColor"/>
+        </svg>
+        <p class="feeder__label">Drop a document image, or tap to select</p>
+        <p class="feeder__hint">JPG, PNG · up to 15MB</p>
+      </div>
+
+      <div class="feeder__readout" id="feederReadout" hidden>
+        <div class="readout__row">
+          <span class="readout__key">job</span>
+          <span class="readout__val" id="jobIdVal">—</span>
+          <button class="readout__copy" id="copyJobId" title="Copy job id" aria-label="Copy job id">⧉</button>
+        </div>
+        <div class="readout__row">
+          <span class="readout__key">status</span>
+          <span class="readout__val readout__status" id="statusVal">—</span>
+        </div>
+        <div class="readout__track">
+          <div class="readout__fill" id="statusFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Error banner -->
+    <div class="banner banner--error" id="errorBanner" hidden role="alert">
+      <span id="errorText"></span>
+      <button id="dismissError" aria-label="Dismiss">×</button>
+    </div>
+
+    <!-- Results -->
+    <section class="ticket" id="results" hidden>
+      <div class="ticket__head">
+        <span class="ticket__eyebrow">extracted text</span>
+        <a class="ticket__pdf" id="pdfLink" href="#" download>Download PDF ↓</a>
+      </div>
+      <pre class="ticket__text" id="resultText"></pre>
+    </section>
+
+    <button class="reset" id="resetBtn" hidden>Scan another document</button>
+
+  </main>
+
+  <script src="api.js"></script>
+  <script src="poller.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
